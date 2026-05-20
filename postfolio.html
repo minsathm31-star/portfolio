@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohammed Minsath | Creative Designer & UI/UX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.5; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    header { background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.96); backdrop-filter: blur(4px); }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; flex-wrap: wrap; }
+    .logo h1 { font-size: 1.6rem; font-weight: 700; background: linear-gradient(135deg, #2563eb, #7c3aed); background-clip: text; -webkit-background-clip: text; color: transparent; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { text-decoration: none; font-weight: 500; color: #1e293b; transition: 0.2s; cursor: pointer; }
+    .nav-links a:hover, .nav-links a.active { color: #2563eb; }
+    #authStatus { font-size: 0.85rem; background: #eef2ff; padding: 6px 14px; border-radius: 40px; display: flex; align-items: center; gap: 8px; }
+    .btn-logout { background: none; border: none; color: #ef4444; font-weight: 600; cursor: pointer; margin-left: 8px; }
+    .hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 40px; padding: 60px 0 40px; }
+    .hero-content { flex: 1; }
+    .hero-content .badge { background: #e0f2fe; color: #0369a1; padding: 6px 14px; border-radius: 40px; font-size: 0.85rem; font-weight: 600; display: inline-block; margin-bottom: 20px; }
+    .hero-content h1 { font-size: 3rem; font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
+    .hero-highlight { color: #2563eb; }
+    .btn-group { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { background: #2563eb; color: white; border: none; padding: 12px 28px; border-radius: 40px; font-weight: 600; cursor: pointer; transition: 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-outline { background: transparent; border: 1.5px solid #cbd5e1; padding: 12px 28px; border-radius: 40px; font-weight: 600; cursor: pointer; text-decoration: none; color: #1e293b; }
+    .hero-avatar { flex: 0.6; background: linear-gradient(145deg, #eef2ff, #ffffff); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; padding: 20px; text-align: center; }
+    .hero-avatar i { font-size: 12rem; color: #2563eb; opacity: 0.8; }
+    .section { padding: 70px 0; border-bottom: 1px solid #e2e8f0; }
+    .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 40px; position: relative; display: inline-block; }
+    .section-title:after { content: ''; position: absolute; bottom: -10px; left: 0; width: 60px; height: 4px; background: #2563eb; border-radius: 4px; }
+    .exp-card { background: white; padding: 24px; border-radius: 24px; box-shadow: 0 8px 20px rgba(0,0,0,0.02); border: 1px solid #eef2ff; margin-bottom: 24px; }
+    .exp-header { display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+    .exp-title { font-weight: 700; font-size: 1.25rem; }
+    .duty-list { margin-top: 12px; padding-left: 20px; color: #334155; }
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .skill-tag { background: #eef2ff; padding: 6px 18px; border-radius: 40px; font-weight: 500; font-size: 0.85rem; color: #1e40af; }
+    /* Gallery & Upload */
+    .upload-area { background: white; border-radius: 28px; padding: 20px 24px; border: 1px dashed #cbd5e1; margin-bottom: 40px; transition: 0.2s; }
+    .upload-form { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+    .form-group { flex: 1; min-width: 160px; }
+    .form-group label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: #475569; }
+    .form-group input, .form-group textarea { width: 100%; padding: 12px 14px; border-radius: 16px; border: 1px solid #cbd5e1; font-family: inherit; margin-top: 6px; }
+    button { background: #2563eb; border: none; padding: 12px 24px; border-radius: 40px; color: white; font-weight: 600; cursor: pointer; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px; margin-top: 20px; }
+    .gallery-card { background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); transition: transform 0.2s; border: 1px solid #eef2ff; }
+    .gallery-card:hover { transform: translateY(-5px); }
+    .gallery-img { width: 100%; height: 200px; object-fit: cover; background: #f1f5f9; }
+    .card-info { padding: 16px; }
+    .delete-btn { background: #ef4444; padding: 6px 12px; font-size: 0.7rem; border-radius: 30px; margin-top: 10px; width: 100%; text-align: center; }
+    .delete-btn:hover { background: #dc2626; }
+    .empty-gallery { text-align: center; padding: 60px; background: white; border-radius: 40px; color: #64748b; }
+    .login-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+    .login-card { background: white; padding: 32px; border-radius: 32px; width: 90%; max-width: 400px; text-align: center; }
+    .login-card input { width: 100%; padding: 14px; margin: 12px 0; border-radius: 60px; border: 1px solid #cbd5e1; }
+    .toast-msg { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: white; padding: 12px 24px; border-radius: 40px; z-index: 999; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+    footer { text-align: center; padding: 32px 0; color: #475569; font-size: 0.85rem; }
+    @media (max-width: 780px) { .hero { flex-direction: column; text-align: center; } .nav-links { gap: 18px; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="nav">
+      <div class="logo"><h1>Mohammed    .Minsath</h1></div>
+      <div class="nav-links">
+        <a href="#" class="active">Home</a>
+        <a href="#experience">Experience</a>
+        <a href="#gallery-section">Portfolio</a>
+        <div id="authStatus"><i class="fas fa-lock"></i> <span id="authText">Guest</span> <button id="loginBtnNav" class="btn-logout" style="background:#e2e8f0; padding:4px 12px; border-radius:30px;">Login</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Hero same as before -->
+  <div class="hero"><div class="hero-content"><div class="badge"><i class="fas fa-pen-fancy"></i> Creative Designer</div><h1>Mohammed Minsath<br><span class="hero-highlight">Graphic | UI/UX | Digital Marketer</span></h1><p>2+ years transforming ideas into compelling visual identities, user-centric interfaces, and result-driven campaigns.</p><div class="btn-group"><a href="#gallery-section" class="btn-primary"><i class="fas fa-images"></i> View Gallery</a><a href="#experience" class="btn-outline"><i class="fas fa-briefcase"></i> Work History</a></div></div><div class="hero-avatar"><i class="fas fa-user-astronaut"></i></div></div>
+
+  <div id="experience" class="section"><h2 class="section-title">Professional Journey</h2>
+    <div class="exp-card"><div class="exp-header"><span class="exp-title"><i class="fas fa-print"></i> Graphic Designer & Digital Printing Operator</span><span class="exp-date">22.11.2022 – 28.07.2024</span></div><div><strong>WE5 Industries (Pvt) Ltd</strong></div><ul class="duty-list"><li>✍️ Write up order details & manage job workflows</li><li>🎨 Complete artwork aligned with client requirements</li><li>🖨️ Operate digital printing machines & oversee production</li><li>📦 Complete printing & production tasks</li><li>⚙️ Support daily operations & reporting</li></ul></div>
+    <div class="exp-card"><div class="exp-header"><span class="exp-title"><i class="fas fa-laptop-code"></i> UI/UX & Digital Marketing Specialist</span><span class="exp-date">Present</span></div><div><strong>Growdigitec (Pvt) Ltd</strong></div><p style="margin-top:10px">Crafting impactful digital experiences, wireframes, prototypes, and data-driven marketing strategies.</p></div>
+    <div class="skills-grid"><span class="skill-tag">Photoshop / Illustrator</span><span class="skill-tag">Figma / XD</span><span class="skill-tag">UI/UX Research</span><span class="skill-tag">Digital Printing</span><span class="skill-tag">SEO / Social Media</span><span class="skill-tag">Responsive Design</span></div>
+  </div>
+
+  <div id="gallery-section" class="section"><h2 class="section-title">Portfolio Gallery <span style="font-size:0.9rem">📸 Manage Images</span></h2>
+    <div id="protectedUploadZone" style="display: none;"><div class="upload-area"><h3><i class="fas fa-cloud-upload-alt"></i> Add new design image</h3><div class="upload-form"><div class="form-group"><label>Title *</label><input type="text" id="imageTitle" placeholder="e.g., Brand identity"></div><div class="form-group"><label>Description</label><textarea id="imageDesc" rows="2"></textarea></div><div class="form-group"><label>Image file</label><input type="file" id="imageFile" accept="image/*"></div><button type="button" id="uploadBtn"><i class="fas fa-plus-circle"></i> Upload</button></div></div></div>
+    <div class="gallery-header"><h3><i class="fas fa-images"></i> Visual Portfolio</h3><span id="imageCountBadge" style="background:#e2e8f0; padding:4px 12px; border-radius:40px;">0 items</span></div>
+    <div id="galleryGrid" class="gallery-grid"><div class="empty-gallery">Loading portfolio...</div></div>
+  </div>
+</main>
+<footer><div class="container"><p>© 2025 Mohammed Minsath — Design • UI/UX • Digital Innovation</p></div></footer>
+<div id="toastMsg" class="toast-msg"></div>
